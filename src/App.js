@@ -1,23 +1,25 @@
-import logo from './logo.svg';
 import './App.css';
-
+import Header from './Layout/Header';
+import { Routes, Route } from 'react-router';
+import Memes from './Pages/Memes';
+import About from './Pages/About';
+import PrivateRoutes from './Layout/PrivateRoutes';
+import Profile from './Pages/Profile';
+import ImageSlider from './Pages/Images';
+import Pagination from './Pages/Pagination';
 function App() {
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <Header />
+      <Routes>
+        <Route path="/" element={<Memes />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/slider" element={<ImageSlider />} />
+        <Route path="/pagination" element={<Pagination />} />
+        <Route element={<PrivateRoutes />}>
+          <Route path="/profile" element={<Profile />}></Route>
+        </Route>
+      </Routes>
     </div>
   );
 }
